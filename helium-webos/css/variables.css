@@ -1,0 +1,49 @@
+:root {
+  --accent: #7c8cff;
+  --accent-rgb: 124 140 255;
+  --on-accent: #0b1020;
+  --icon-size: 64px;
+  --blur: 24px;
+  --glass-alpha: .45;
+
+  --font: "Inter", "Cantarell", "Noto Sans", "DejaVu Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --radius-lg: 24px;
+  --radius-md: 14px;
+  --radius-sm: 10px;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  --taskbar-h: 58px;
+  --taskbar-gap: 14px;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --glass-rgb: 18 22 38;
+  --text: #eef1ff;
+  --text-dim: rgb(238 241 255 / .64);
+  --border: rgb(255 255 255 / .14);
+  --hover: rgb(255 255 255 / .09);
+  --field: rgb(255 255 255 / .07);
+  --veil: rgb(6 8 20 / .30);
+  --desk-text: #fff;
+  --label-shadow: 0 1px 4px rgb(0 0 0 / .7);
+  --shadow: 0 20px 60px rgb(0 0 0 / .45);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --glass-rgb: 255 255 255;
+  --text: #101828;
+  --text-dim: rgb(16 24 40 / .62);
+  --border: rgb(16 24 40 / .10);
+  --hover: rgb(16 24 40 / .07);
+  --field: rgb(16 24 40 / .06);
+  --veil: rgb(255 255 255 / .38);
+  --desk-text: #0f172a;
+  --label-shadow: 0 1px 2px rgb(255 255 255 / .7);
+  --shadow: 0 20px 60px rgb(30 41 80 / .25);
+}
+
+:root {
+  --glass-bg: rgb(var(--glass-rgb) / var(--glass-alpha));
+  --surface: rgb(var(--glass-rgb) / calc(var(--glass-alpha) + .32));
+}

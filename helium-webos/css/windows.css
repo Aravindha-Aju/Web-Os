@@ -1,0 +1,30 @@
+.win {
+  position: absolute; display: flex; flex-direction: column;
+  pointer-events: auto; border-radius: 20px; overflow: hidden;
+  background: var(--surface);
+  transform-origin: 50% 100%;
+  transition: opacity .22s ease, transform .26s var(--ease), box-shadow .3s, left .25s var(--ease), top .25s var(--ease), width .25s var(--ease), height .25s var(--ease);
+}
+.win:not(.focused) { box-shadow: 0 10px 30px rgb(0 0 0 / .25); }
+.win.focused { border-color: rgb(var(--accent-rgb) / .45); }
+.win.dragging, .win.resizing { transition: opacity .22s, box-shadow .3s; }
+.win.opening { animation: win-in .34s var(--ease) backwards; }
+.win.closing { opacity: 0; transform: scale(.94); pointer-events: none; }
+.win.minimized { opacity: 0; transform: translateY(70px) scale(.85); pointer-events: none; }
+.win.maximized { left: 12px !important; top: 12px !important; width: calc(100% - 24px) !important; height: calc(100% - var(--taskbar-h) - var(--taskbar-gap) * 2 - 24px) !important; }
+@keyframes win-in { from { opacity: 0; transform: scale(.92) translateY(18px); } to { opacity: 1; transform: none; } }
+
+.win-bar { display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 10px 0 14px; flex: none; border-bottom: 1px solid var(--border); cursor: default; touch-action: none; }
+.win-bar .tile { --tile: 22px; box-shadow: none; }
+.win-title { flex: 1; font-weight: 600; font-size: 13.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.win-ctrls { display: flex; gap: 4px; }
+.win-btn { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; color: var(--text-dim); transition: background .15s, color .15s; }
+.win-btn:hover { background: var(--hover); color: var(--text); }
+.win-btn.close:hover { background: #e5484d; color: #fff; }
+.win-btn svg { width: 15px; height: 15px; }
+.win-body { flex: 1; min-height: 0; position: relative; }
+.win-handle { position: absolute; z-index: 3; touch-action: none; }
+.win-handle.e { right: 0; top: 44px; bottom: 14px; width: 6px; cursor: ew-resize; }
+.win-handle.s { left: 14px; right: 14px; bottom: 0; height: 6px; cursor: ns-resize; }
+.win-handle.se { right: 0; bottom: 0; width: 16px; height: 16px; cursor: nwse-resize; }
+.win.maximized .win-handle { display: none; }

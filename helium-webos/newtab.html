@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>New Tab</title>
+  <link rel="icon" href="icons/icon32.png">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/desktop.css">
+  <link rel="stylesheet" href="css/taskbar.css">
+  <link rel="stylesheet" href="css/windows.css">
+  <link rel="stylesheet" href="css/apps.css">
+  <link rel="stylesheet" href="css/overlays.css">
+</head>
+<body>
+  <div id="wallpaper" class="wallpaper" aria-hidden="true"><div class="wp"></div><div class="wp"></div></div>
+  <div id="veil" class="veil" aria-hidden="true"></div>
+  <div id="petals-layer" class="petals-layer" aria-hidden="true"></div>
+  <button id="dynamic-island" class="dynamic-island" type="button" aria-label="Open live desktop status" aria-expanded="false">
+    <span class="di-details">
+      <span class="di-info">
+        <time id="di-time"></time>
+        <span id="di-date"></span>
+        <span class="di-status"><i></i> Desktop ready</span>
+      </span>
+    </span>
+  </button>
+
+  <main id="desktop" class="desktop" aria-label="Desktop">
+    <section id="hero" class="hero" aria-label="Clock and search">
+      <div id="search-wrap" class="search-wrap">
+        <form id="search-form" class="search glass" role="search" autocomplete="off">
+          <span class="search-ico" data-icon="search"></span>
+          <input id="search-input" type="text" placeholder="Search the web or type a URL" aria-label="Search the web or type a URL" spellcheck="false" autocomplete="off" aria-controls="search-results">
+          <button id="search-engine" type="button" class="search-engine" aria-haspopup="menu" title="Change search engine"></button>
+          <button type="submit" class="search-go" aria-label="Search" data-icon="arrow"></button>
+        </form>
+        <div id="search-results" class="search-results glass" role="listbox" hidden></div>
+      </div>
+    </section>
+    <div id="icon-layer" class="icon-layer"></div>
+    <div id="window-layer" class="window-layer"></div>
+  </main>
+
+  <aside id="startmenu" class="startmenu glass" role="dialog" aria-label="Start menu" hidden>
+    <div class="sm-search">
+      <span data-icon="search"></span>
+      <input id="sm-input" type="text" placeholder="Search apps" aria-label="Search apps" spellcheck="false" autocomplete="off">
+    </div>
+    <div id="sm-grid" class="sm-grid"></div>
+    <div class="sm-foot">
+      <div class="sm-user"><span id="sm-avatar" class="sm-avatar">G</span><span id="sm-name">Guest</span></div>
+      <div class="sm-actions">
+        <button id="sm-add" class="icon-btn" type="button" title="Add shortcut" aria-label="Add shortcut" data-icon="plus"></button>
+        <button id="sm-settings" class="icon-btn" type="button" title="Settings" aria-label="Settings" data-icon="gear"></button>
+        <button id="sm-restart" class="icon-btn" type="button" title="Restart desktop" aria-label="Restart desktop" data-icon="refresh"></button>
+      </div>
+    </div>
+  </aside>
+
+  <nav id="taskbar" class="taskbar glass" aria-label="Taskbar">
+    <button id="start-btn" class="tb-btn tb-start" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="startmenu" title="Start" data-icon="start"></button>
+    <span class="tb-sep"></span>
+    <div id="tb-apps" class="tb-apps" role="toolbar" aria-label="Pinned and open apps"></div>
+    <span class="tb-sep"></span>
+    <div class="tb-tray">
+      <button id="tb-theme" class="tb-btn" type="button" title="Toggle light/dark theme" aria-label="Toggle theme"></button>
+      <div class="tb-clock"><time id="tb-time"></time><span id="tb-date"></span></div>
+      <button id="tb-show-desktop" class="tb-btn" type="button" title="Show desktop" aria-label="Show desktop" data-icon="desktop"></button>
+    </div>
+  </nav>
+
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+  <div id="dialog-root"></div>
+
+  <script src="js/core/util.js"></script>
+  <script src="js/core/store.js"></script>
+  <script src="js/core/data.js"></script>
+  <script src="js/core/icons.js"></script>
+  <script src="js/ui/toast.js"></script>
+  <script src="js/ui/contextmenu.js"></script>
+  <script src="js/ui/dialog.js"></script>
+  <script src="js/core/apps.js"></script>
+  <script src="js/core/theme.js"></script>
+  <script src="js/ui/clock.js"></script>
+  <script src="js/wm/windowmanager.js"></script>
+  <script src="js/apps/notes.js"></script>
+  <script src="js/apps/vault.js"></script>
+  <script src="js/apps/taskmanager.js"></script>
+  <script src="js/apps/settings.js"></script>
+  <script src="js/ui/desktop.js"></script>
+  <script src="js/ui/taskbar.js"></script>
+  <script src="js/ui/startmenu.js"></script>
+  <script src="js/ui/search.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
