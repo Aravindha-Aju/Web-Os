@@ -1,5 +1,5 @@
 # HELIUMOS
-                                                ### A Desktop Experience, Reimagined for the Browser.
+                                           ### A Desktop Experience, Reimagined for the Browser.
 
 <p align="center">
   <strong>A futuristic, WebOS-inspired browser desktop environment.</strong>
